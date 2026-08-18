@@ -1,0 +1,15 @@
+username,pass,user_type
+admin,ChangeMe!2026,admin
+provost,Staff@2026,prov
+staff,Staff@2026,prov
+provost_unit,Dept@2026,prov_unit
+dpa,Dept@2026,dpa
+dpad,Dept@2026,dpad
+ict,Dept@2026,ict
+admission,Dept@2026,adm
+records,Dept@2026,rec
+store,Dept@2026,store
+finance,Dept@2026,fin
+registry,Dept@2026,reg
+olu,record,rec
+12009,12009,rec
