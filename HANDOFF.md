@@ -20,7 +20,7 @@ This archive contains the **PG School Correspondence Management System** — sou
 ### 1. Prerequisites
 
 - Node.js 20+
-- PostgreSQL 15+ (or a Supabase project)
+- MySQL 8+ (or a compatible MySQL host)
 - npm
 
 ### 2. Install
@@ -29,7 +29,7 @@ This archive contains the **PG School Correspondence Management System** — sou
 cd pg-correspondence-system
 npm install
 cp .env.example .env
-# Edit .env with your DATABASE_URL, DIRECT_URL, AUTH_SECRET, etc.
+# Edit .env with your DATABASE_URL, AUTH_SECRET, etc.
 ```
 
 ### 3. Set up the database
@@ -67,8 +67,7 @@ See `docs/COMPLETE_SYSTEM_GUIDE.md` for the full account list and workflow.
 
 Copy `.env.example` to `.env`. Required keys:
 
-- `DATABASE_URL` — pooled Postgres connection
-- `DIRECT_URL` — direct Postgres connection (for migrations)
+- `DATABASE_URL` — MySQL connection string
 - `AUTH_SECRET` — session signing secret (`openssl rand -base64 48`)
 - `SIGNATURE_SECRET` — digital signature hashing
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — for file attachments (optional in dev)

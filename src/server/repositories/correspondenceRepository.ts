@@ -37,10 +37,10 @@ function buildWhere(params: CorrespondenceSearchParams): Prisma.CorrespondenceWh
     where.destinationOfficeId = params.destinationOfficeId;
   }
   if (params.faculty) {
-    where.faculty = { contains: params.faculty, mode: "insensitive" };
+    where.faculty = { contains: params.faculty };
   }
   if (params.department) {
-    where.department = { contains: params.department, mode: "insensitive" };
+    where.department = { contains: params.department };
   }
   if (params.dateFrom || params.dateTo) {
     where.dateReceived = {
@@ -57,7 +57,7 @@ function buildWhere(params: CorrespondenceSearchParams): Prisma.CorrespondenceWh
   if (params.q?.trim()) {
     const q = params.q.trim();
     // Case-insensitive match so "ade" finds "Ade", "ADE", etc.
-    const contains = { contains: q, mode: "insensitive" as const };
+    const contains = { contains: q };
     where.OR = [
       { referenceNumber: contains },
       { studentName: contains },
@@ -67,7 +67,7 @@ function buildWhere(params: CorrespondenceSearchParams): Prisma.CorrespondenceWh
       { department: contains },
       { subject: contains },
       { phoneNumber: contains },
-      { destinationOffice: { officeName: contains } },
+      { destinationOffice: { officeName: { contains: q } } },
     ];
   }
 

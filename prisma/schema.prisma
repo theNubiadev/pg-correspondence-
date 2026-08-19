@@ -1,13 +1,12 @@
-// Postgraduate Correspondence Register — Postgres (Vercel/Neon; LAN can use Postgres too)
+// Postgraduate Correspondence Register — MYSQL (Vercel/Neon; LAN can use Postgres too)
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  provider = "mysql"
+  url      = env("DATABASE_URL")
 }
 
 enum UserRole {
